@@ -21,3 +21,4 @@ Confirmed so far:
 * Martin Kraetke
 * Erik Siegel
 * Norman Walsh 
+* Geert Bormans
