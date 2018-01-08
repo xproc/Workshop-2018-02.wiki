@@ -4,7 +4,7 @@
 
 Please add your suggestions here, introduced by your name or initials as a 2nd-level heading. We will sort and prioritize them later.
 
-##Erik
+## Erik
 
 - Enhance the functionality or the manifest that feeds the zip creation: Add the possibility to create files-in-the-zip from ports in the pipeline (given that this port has sequence=false). So then you have three possibilities for this: A file from disk, a literal file in the manifest and a port
 output.
