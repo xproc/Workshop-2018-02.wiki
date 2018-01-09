@@ -2,8 +2,13 @@ An XProc 3.0 specification workshop will take place in Prague on Feb. 6 and 7, 2
 
 ## Venue 
 
-University of Economics (the XML Prague venue)
-The room will be announced in due time
+University of Economics ([the XML Prague venue](http://www.xmlprague.cz/venue/))
+
+Meeting will be in the room NB 468. This room is in the same building (so called "Nová budova"/"New Building") as main conference sessions. There are lifts and stairs in front of the cloak room. Use lift to go to the floor 4. Then use corridor on your right side, room is almost at the end of the corridor.
+
+Projector, WiFi connectivity, coffee, tea and small refreshments will be provided. Also air, electricity and tap water will be there.
+
+There are a lot of navigation tables and pointers at the campus so keep trying if you get lost. 
 
 ## Schedule
 
