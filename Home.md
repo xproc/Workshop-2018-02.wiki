@@ -31,3 +31,4 @@ Confirmed so far:
 * Norman Walsh
 * Matthieu Ricaud
 * David Maus
+* Ari Nordström
