@@ -32,3 +32,5 @@ Confirmed so far:
 * Matthieu Ricaud
 * David Maus
 * Ari Nordström
+* Christophe Marchand
+* Jim Etevenard
