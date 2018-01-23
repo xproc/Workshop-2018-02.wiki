@@ -22,8 +22,10 @@ The detailed agenda will be discussed [on a separate page in this Wiki](https://
 Confirmed so far:
 
 * Achim Berndzen
+* Geert Bormans
+* Romain Deltour
+* Bert Frees
 * Gerrit Imsieke
 * Martin Kraetke
 * Erik Siegel
-* Norman Walsh 
-* Geert Bormans
+* Norman Walsh
