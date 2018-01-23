@@ -29,3 +29,4 @@ Confirmed so far:
 * Martin Kraetke
 * Erik Siegel
 * Norman Walsh
+* Matthieu Ricaud
