@@ -30,3 +30,4 @@ Confirmed so far:
 * Erik Siegel
 * Norman Walsh
 * Matthieu Ricaud
+* David Maus
