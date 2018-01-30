@@ -21,6 +21,11 @@ On the clarification front I hope we can find some time to discuss (in or out th
 -	Shouldn't the p:declare-step/@xpath-version be an xs:decimal?
 -	You need maps in a step's prolog for specifying output serialization. But you can't use variables there, so these will be “fixed” maps, specified in full at the location where they're needed. Would it be an idea to allow variable declarations in between p:input/p:output/p:option elements? 
 - Why is the @parameters on the p:load an AVT?
+- What I thought it was decided that all steps have a primary output port (so also p:store). This is not (yet?) in the specs or am I mistaken?
+- What is meant with this for p:group: A group is specified by the p:group element. In a p:try, it is a non-step wrapper, ... ???
+- What is meant with: The p:finally has no inputs and no outputs. It exists only to handle recovery and resource cleanup tasks. If cleanup tasks require access to readable ports, put them in the p:catch block of an enclosing p:try.
+- Why do p:catch and p:finally have name  attributes (and p:when/p:otherwise dont)
+- An output port of a viewport is stated as primary in the spec. So do you have to say primary="true" when declaring it?
 - What is the default value of @expand-text?
 - The explanation of the serialization parameters is not very detailed. Where can I find more information? (e.g. method is unexplained and has no value list, what do the normalization-form-s do, etc.)
 - What is the default value of p:option/@required
