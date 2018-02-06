@@ -11,11 +11,15 @@ Present: Martin, Gerrit, Eric, David, Achim, Christophe, Romain, Matthieu, Jim, 
   * Text documents
   * Binary
 * Serialization of non-XML documents
+
+* Default values for options on steps?
+* Maps with QNames as keys
 * What are we presenting?
   * On Thursday
     * The pre-conference day workshop
   * On Saturday
     * The status report to the community
+* Action items: who's doing the things we decided?
 * Next meeting?
 
 If we have time agenda:
@@ -137,6 +141,84 @@ output method is XML
 * Norm: Uhhhhh...should we back off and say that if you attempt to serialize
   as XML, it works as long as you start with an XDM? (As opposed to an
   implementation-defined form of binary document.)
+* Erik: There are a lot of consequences here, we could stick with well-formed
+  XML.
+* Ari: But there's an XPath serialization error for this case, it should
+  be an error.
 
+Some discussion of serialization options and the sad fact that you can't
+tell what the options were on an XSLT document that came from a stylesheet.
+You have to put the serialization options in the XProc.
 
+* Norm: So where are we?
+
+Consensus: Leave the status quo: method=xml means that well-formed
+XML is required; it remains an error to attempt to serialize as XML
+something that is not a well-formed XML document.
+
+## Detailed questions from the agenda page
+
+(We'll do as many of these as we can before lunch!)
+
+### p:value-available()
+
+* Eric: I think we can get rid of this. The XPath spec says that
+  an option always has a value, it's () if it isn't specified.
+* Achim: In XProc, you can have an option that doesn't have a value.
+  I opened #262 about this.
+
+After some discussion, consensus appears to be that the optional
+option feature is more difficult than it's value justifies.
+
+Consensus: Remove p:value-available() and the feature it supports.
+The default value for options is the empty sequence.
+
+### Shouldn't the p:declare-step/@xpath-version be an xs:decimal?
+
+* Norm: Maybe. That makes versions like 3.1.1 or 4.2-5 difficult.
+* Erik: When I raised this question, there were inconsistencies, but 
+  those have been resolved. However but `p:xpath-version-available()`
+  and `p:version-available()` both have decimal parameters.
+* Norm: I think that's a bug.
+
+Consensus: fix those functions so that they take strings.
+
+### Allow variables in the "prolog"?
+
+You need maps in a step's prolog for specifying output serialization. But you can't use variables there, so these will be “fixed” maps, specified in full at the location where they're needed. Would it be an idea to allow variable declarations in between p:input/p:output/p:option elements?
+
+Achim: As long as they don't have a context item, I think it's ok for
+them to be allowed.
+Erik: There's no default readable port there so that's ok.
+Matthieu: What about named outputs like XSLT?
+Norm: We don't have that yet.
+Christophe: Can we declare character maps?
+Norm: We don't have them yet.
+Gerrit: I miss them.
+
+Consensus: Allow p:variable to appear in the "prolog"; the context item
+is explicitly empty in this context. It cannot use a pipeline connection
+to establish a context item.
+
+### Character maps?
+
+* Norm: Implementation and syntax to be determined,
+  does anyone object to adding them?
+
+Consensus: Someone to write up a proposal.
+
+Note that they are *only* a serialization feature, so trying to cheat
+and passing the buck back to XSLT won't work.
+
+### Why is the @parameters on the p:load an AVT?
+
+Overtaken by events, it's no longer an AVT.
+
+### Primary output ports?
+
+What I thought it was decided that all steps have a primary output port
+(so also p:store). This is not (yet?) in the specs or am I mistaken?
+
+* Norm: The p:store step has only one output so it's primary by default.
+* Erik: Ok.
 
