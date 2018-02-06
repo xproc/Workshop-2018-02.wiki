@@ -1,0 +1,21 @@
+# Tuesday 6, Feb
+
+Present: Martin, Gerrit, Eric, David, Achim, Christophe, Romain, Matthieu, Jim, Bert, Ari, Jirka
+
+# Agenda
+
+* Status update
+* Review London minutes
+* p:value-available()
+* Document model for non-XML documents
+  * JSON documents
+  * Text documents
+  * Binary
+* Detailed questions from other agenda page
+* Issues list
+* Specifics of importing functions from XSLT/XQuery
+* Step library discussion
+  * Validation report
+
+
+
