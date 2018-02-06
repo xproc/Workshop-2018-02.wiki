@@ -4,6 +4,8 @@ Present: Martin, Gerrit, Eric, David, Achim, Christophe, Romain, Matthieu, Jim, 
 
 # Prioritized Agenda
 
+## Tuesday
+
 * Status update
 * Review London minutes
 * Document model for non-XML documents
@@ -11,9 +13,11 @@ Present: Martin, Gerrit, Eric, David, Achim, Christophe, Romain, Matthieu, Jim, 
   * Text documents
   * Binary
 * Serialization of non-XML documents
-
 * Default values for options on steps?
 * Maps with QNames as keys
+
+## Wednesday
+
 * What are we presenting?
   * On Thursday
     * The pre-conference day workshop
@@ -21,8 +25,11 @@ Present: Martin, Gerrit, Eric, David, Achim, Christophe, Romain, Matthieu, Jim, 
     * The status report to the community
 * Action items: who's doing the things we decided?
 * Next meeting?
+  * XML London?
+  * XML Amsterdam?
+  * Balisage?
 
-If we have time agenda:
+## If we have time agenda:
 
 * Detailed questions from other agenda page
   * p:value-available()
@@ -34,11 +41,6 @@ If we have time agenda:
 * Java API for extension steps
   * Glue code for multiple implementations?
 * Test suite
-
-## Future venues?
-* XML London?
-* XML Amsterdam?
-* Balisage
 
 ## Status update
 
@@ -315,4 +317,70 @@ of the two values of the 'as' attribute are different.
 
 A tunneled option does not satisfy the constraint required=true on
 a declared option.
+
+### Maps with QNames as keys?
+
+* Achim: Many maps are defined in XProc QName->String. (E.g, the
+  serialization options map.) XML Calabash 2 has a magic feature
+  where strings get treated as unqualified strings.
+* Norm: If we can live with the dynamic cast to QName...
+* Erik: But this deviates from XPath.
+
+Norm cries silently.
+
+Today, with magic:
+
+````
+  <p:inline document-properties="map { 'content-type': 'application/xml' }"/>
+````
+
+If we say that the keys are QNames:
+
+````
+  <p:inline document-properties="map { q{}content-type: 'application/xml' }"/>
+````
+
+* Norm: I guess that works. It's going to be a little rough on 
+  newcomers, but I guess it works.
+
+On review of the spec, we find that the `document-properties` and
+`parameters` maps are QName->String, whereas the serialization option
+is String->String. Is that an error? (Yes, #268).
+
+## Specifics of importing functions from XSLT/XQuery
+
+There was an initial concern that this only works in Saxon EE.
+Christophe indicates that he tested it and it works in Saxon HE.
+
+The proposal is in #42.
+
+````
+  <p:import-functions href="foo.xsl" type="application/xslt+xml"
+                      namespace="http://example.com/foo"/>
+````
+
+Erik observes that "should implement" would be better expressed
+as "are encouraged to implement" to avoid RFC 2119.
+
+* Matthieu: What about embedding the function in the XProc pipeline
+  directly as a data island? I do this a lot with Schematron.
+* Achim: Let's defer to XProc 3.1
+* Norm: I think a combination of self-reference URIs and p:pipeinfo
+  might be coerced into doing that, not that I plan to implement it
+  real soon!
+
+In the case of XSLT, all of the functions, in the specified namespace,
+declared in that stylesheet
+(and any imported/included stylesheets) are imported. If the href
+identifies an XSLT package, then only the functions declared public
+are imported.
+
+In the case of XQuery, only public functions in the specified namespace
+are imported.
+
+In the case of other languages, the mechanisms are implementation-defined.
+
+
+
+
 
