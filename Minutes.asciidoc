@@ -446,6 +446,10 @@ public interface MessageSupplier {
 }
 ````
 
+FYI: Neither Achim nor Norm take publication of these APIs as any sort
+of declaration of stability. Your mileage may vary. Here be dragons.
+Use at your own risk. Your gun, your bullet, your foot. Caveat emptor. Etc.
+
 * Norm: So very much the same on one level and very different on another.
 * Erik: Is there any possibility of consensus?
 * Norm: Maybe. I think we'd need a third thing.
@@ -453,7 +457,8 @@ public interface MessageSupplier {
 * Norm: I think the abstraction will be less efficient, but it should
   be possible to have an abstraction that works.
 * Geert: Is this really a requirement?
-* Martin: Yes. We have extension steps for our processing and vendors
+* Martin: Yes. We have extension steps for our processing and other
+  clients and other service vendors that use our framework
   would like to be able to run them on different processors.
 * Achim: It is a requirement where you want to distribute steps but
   you don't want to have a vendor lock in.
@@ -472,3 +477,4 @@ public interface MessageSupplier {
   some that use Saxon's model.
 * Norm: I pass trees around for the actual documents so the streaming
   XML APIs wouldn't gain anything for you.
+
