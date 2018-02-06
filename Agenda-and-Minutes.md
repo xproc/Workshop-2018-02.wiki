@@ -33,3 +33,6 @@ On the clarification front I hope we can find some time to discuss (in or out th
 - What does this mean with the p:inline: It is a static error (err:XS0071XPS) if the content type value specifies a character set and the encoding attribute is absent.
 - I don't understand the example given for p:namespace. I must honestly say I no longer understand p:namespace at all, even I remember understanding it more-or-less in Aachen. 
 - What happens when on a p:load you set dtd-validate to true and the doc has no DTD ref
+- Where does p:system-property(p:language) gets its value from?
+
+
