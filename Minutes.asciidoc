@@ -380,7 +380,53 @@ are imported.
 
 In the case of other languages, the mechanisms are implementation-defined.
 
+The `p:import-functions` can only occur where `p:import` can occur.
 
+* Achim: Could we just use p:import and overload it, instead of having
+  a new element?
+* Norm: We could, but I don't think we'd be helping our users much.
+* Erik: I think it would be harder to explain because it has different
+  attributes.
+* Norm: Let's not for now.
+* Bert: Why doesn't p:import have a type? Morgana has a content type to
+  be able to import Java steps.
+* Norm: How does that work?
+* Achim: The declaration is magically added with p:import.
+  If the content-type is application/xquery, it loads the functions.
+  If it's application/xslt+xml, it loads the functions.
+  If it's application/java-archive, it loads the functions and/or steps
+  depending on what it finds in the JAR file.
+* Bert: I wasn't thinking of overloading it for functions, but it might
+  still be a good idea to provide a `type` attribute on p:import so
+  that we can import Java.
 
+Consensus: we should add a type attribute to p:import (independent of
+the discussion of overloading it using it to load functions).
 
+## Java API?
 
+* Norm: Presumably the goal is for users to implement steps in Java (or at
+  least on the JVM) that will work on all processors (or at least more
+  than one).
+* Achim: This is distinct from calling Pipelines from, for example, Java.
+  We discussed that in London last year.
+* Norm: Yes, I think so.
+
+Norm shows his current interface for steps and mumbles about it a bit.
+
+````
+trait XmlStep {
+  def inputSpec: XmlPortSpecification
+  def outputSpec: XmlPortSpecification
+  def bindingSpec: BindingSpecification
+  def setConsumer(consumer: XProcDataConsumer)
+  def setLocation(location: Location)
+  def receiveBinding(variable: QName, value: XdmValue, context: ExpressionContext)
+  def receive(port: String, item: Any, metadata: XProcMetadata)
+  def initialize(config: RuntimeConfiguration)
+  def run(context: StaticContext)
+  def reset()
+  def abort()
+  def stop()
+}
+````
