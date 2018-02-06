@@ -1,4 +1,4 @@
-# Tuesday 6, Feb
+# Tuesday, 6 Feb
 
 Present: Martin, Gerrit, Eric, David, Achim, Christophe, Romain, Matthieu, Jim, Bert, Ari, Jirka
 
@@ -221,4 +221,98 @@ What I thought it was decided that all steps have a primary output port
 
 * Norm: The p:store step has only one output so it's primary by default.
 * Erik: Ok.
+
+### Default values for options on steps?
+
+* Martin: I often have to have long p:with-option options on each step
+  because we have common options. What if I could inherit these
+  somehow? Maybe we can have an option to make this behavior
+  explicit?
+* Erik: Options you declare in your prolog are automatically
+  available to the steps you use.
+* Martin: What about doing this at the group level as well?
+* David: What happens if you import steps from someone else?
+  Doesn't this introduce the possibility of declaring random
+  options on pipelines?
+* Martin: You could still do it explicitly.
+* Erik: My concern is that it's something strange; it's not something
+  you see in other languages.
+* Gerrit: I think a similar requirement was met by parameter ports
+  in 1.0.
+* Achim: You can control options much better because you have lexical
+  values for them. It's hard to find a misspelled key name.
+* Erik: If you have an option X in your main step, if the second step
+  expects an option X then it gets the inherited value.
+* Norm: I had thought that we would do this for just the option
+  named 'parameters', not for all option names.
+* Martin: I'd be ok if this was just from the pipeline prolog.
+* Gerrit: I don't want to have to create a map just because it was
+  designed to accept a parameter option.
+* Erik: Why don't we create a with-option-map element that expands
+  a map into a set of options.
+* Gerrit: It's the opposite of p:in-scope-variables (or whatever that's
+  called).
+* Norm: I'm very worried about unintended consequences if we do this
+  for all option names; what if a pipeline has an `initial-template`
+  option, now that suddenly applies to all `p:xslt`?
+* Gerrit: I often use tunneling in XSLT, maybe something like that
+  would be helpful.
+
+Some discussion of how XSLT tunnelling works.
+
+````
+  <p:declare-step>
+    <p:option name="debug-uri" tunnel="true"/>
+    <p:option name="debug" tunnel="true"/>
+    ...
+    <p:declare-step type="my:step">
+      <p:option name="debug-uri" tunnel="true"/>
+      ...
+      <!-- $debug is *not* in scope here -->
+      <p:declare-step type="my:other-step"/>
+        <p:option name="debug-uri" tunnel="true"/>
+        <p:option name="debug" tunnel="true"/>
+        ...
+      </p:declare-step>
+
+      <my:other-step> <!-- gets $debug-uri, but not $debug -->
+    </p:declare-step>
+
+    <my:step/> <!-- $debug-uri is inherited from the scope -->
+    ...
+  </p:declare-step>
+````
+
+Some discussion of "tunneling". Consensus appears to be that, unlike
+XSLT, options do not have to "tunnel" through step declarations that
+do not mention the tunnel parameters (e.g., $debug on my:other-step,
+above).
+
+*Gerrit: Maybe we can call the option `pass-down`?
+*Achim: We don't want to call it `tunnel`?
+
+*Gerrit/Martin/Erik: I'd be happy to call it `tunnel`.
+
+*Ari: Couldn't we just specify the default on the root element?
+
+Some discussion of this idea.
+
+* Achim: I think we should have to specify it everywhere.
+* Martin: It's easier to check.
+* Norm: We could come back to making it more global later.
+
+Consensus: We'll attempt to spec and implement a 'tunnel' option
+on p:option. If a called step has declared an option as 'tunnel'
+and the calling step does not specify a value for that option, the
+in-scope value is inherited.
+
+Achim observes that option typing complicates things a bit.
+
+Consensus: If a tunnelled option has a declared type that differs
+from the declared type in the outer scope, it is an error. Working
+definition of "that differs" the normalized-space string-comparison
+of the two values of the 'as' attribute are different.
+
+A tunneled option does not satisfy the constraint required=true on
+a declared option.
 
