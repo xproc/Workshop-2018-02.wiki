@@ -2,20 +2,141 @@
 
 Present: Martin, Gerrit, Eric, David, Achim, Christophe, Romain, Matthieu, Jim, Bert, Ari, Jirka
 
-# Agenda
+# Prioritized Agenda
 
 * Status update
 * Review London minutes
-* p:value-available()
 * Document model for non-XML documents
   * JSON documents
   * Text documents
   * Binary
+* Serialization of non-XML documents
+* What are we presenting?
+  * On Thursday
+    * The pre-conference day workshop
+  * On Saturday
+    * The status report to the community
+* Next meeting?
+
+If we have time agenda:
+
 * Detailed questions from other agenda page
+  * p:value-available()
 * Issues list
 * Specifics of importing functions from XSLT/XQuery
 * Step library discussion
+  * Review XML London minutes
   * Validation report
+* Java API for extension steps
+  * Glue code for multiple implementations?
+* Test suite
+
+## Future venues?
+* XML London?
+* XML Amsterdam?
+* Balisage
+
+## Status update
+
+* Norm: Made some progress on spec and implementation. This whole day job thing is a huge distraction.
+  Unprepared to commit to a release date, but will make best efforts for summer.
+* Achim: We have made some progress, I have a machine that does some XProc.
+  Three or four steps implemented; guessing it's 60% of the core functionality.
+  Did some work on my the test suite, ~120 tests. Thought I'd have a machine
+  by now, now hoping for summer.
+  * We had workshop meetings at Prague, London, and Aachen. A busy year! 
+* Eric: Working on my book; it's going well. Need an implementation to
+  make significant further progress. Unfinished copies available for anyone
+  interested in teaching XProc, just get in touch.
+
+Some discussion of a "what's new" document. A good candidate for something
+to write after we feel that the spec is nailed down.
+
+Some discussion about the fact that XSLT stylesheets mash attribute values
+so upgrade and compatibility transformations produce difficult-to-read
+results. C'est la vie.
+
+* Martin: I've written specifications for some steps for the step library.
+  They're in issues in the issues list for the steps repository.
+* David: I've started using XProc more and more. It's my go-to tool
+  for data integration problems. It replaces a lot of PHP and other
+  tools that I used in the past. Thinking of writing a paper for a
+  future XML conference.
+
+## Review Aachen minutes
+
+*  High level: we accomplished many of the goals we set; a few to 
+   discuss again today.
+
+## Document model for non-XML documents
+
+* Achim: Every document will show up as a document node in some XPath
+   environments. We called out text and binary documents in relation
+   to MIME types, left everything else undefined.
+   The spec says that a select expression that selects
+   only text nodes is a text document. So the text document isn't
+   implementation defined.
+* Norm: I think a text document should be a single text node inside
+  a document node. So I guess it isn't implementation defined.
+* Achim: Yes.
+* Norm: We still binary documents as implementation defined. But we may
+  need to have functions to convert these implementation-defined binary
+  documents explicitly into hexBinary/base64 nodes.
+* Norm: What about JSON documents.
+* Achim: I think we should have standard JSON documents.
+* Norm: Yes. XSLT 3.x/XPath 3.x have ways of dealing with JSON, we
+  should do the same thing.
+* Achim: It's to and from maps; it's not implementation defined.
+  It should be possible to construct this in p:inline.
+* Norm: Uhm...
+
+````
+  <p:inline
+    document-properties="map { 'content-type': 'application/json' }"
+    expand-text="false">
+     {"test": "foo"}
+  </p:inline>
+````
+ 
+* Norm: We agree that should work, right?
+
+Some discussion of the curly brace problem: expand-text defaults to true.
+
+* Norm: We can make expand-text sensitive to the content-type, but should we?
+* Eric: Maybe the default for expand-text should be false?
+* Achim: I've used it a lot recently and I get used to TVTs just working
+* David: Maybe we should have p:inline and p:inline-template and remove
+  the attribute?
+* Achim: I like it.
+* Norm: I think making the expand-text conditional on the content-type
+  is a bad idea.
+* Christophe: I think this has a small benefit for the weight of the feature.
+
+Consensus: leave it the way it is, just point out that you have to set
+the expand-text attribute; you can do it globally if you have predominantly
+JSON inlines...
+
+* Achim: I have reservations about the fact that expand-text inherits.
+* Norm: Yeah, but that's already the way it is.
+
+## Serialization of non-XML documents
+
+* Achim: We don't say what happens when non-XML documents appear on p:store
+  or p:http-request
+
+* Norm: I think we want it to be the case that serializing XML only serializes
+  valid XML, serializing text serializes as a plain text file, serializing
+  JSON does the right thing, and serializing binary does, uh, the binary thing.
+* Matthieu: But XSLT lets you serialize things that aren't well-formed XML.
+
+Norm checks, indeed XSLT will serialize two root elements even when the
+output method is XML
+
+* Romain: And what about HTML?
+
+* Norm: Uhhhhh...should we back off and say that if you attempt to serialize
+  as XML, it works as long as you start with an XDM? (As opposed to an
+  implementation-defined form of binary document.)
 
 
 
