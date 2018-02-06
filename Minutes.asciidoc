@@ -431,31 +431,44 @@ trait XmlStep {
 }
 ````
 
+Achim shows his current interface for steps and mumbles about it a bit.
+
 ````
-package com.xml_project.mopl.runtime;
-
-import co.paralleluniverse.fibers.SuspendExecution;
-
-import com.xml_project.mopl.data.MessageChunk;
-import com.xml_project.mopl.data.MoPLMessage;
-import com.xml_project.mopl.debug.MoPLLocator;
-
 public interface MessageSupplier {
 	public MoPLMessage getMessages(final String inboxName);
-	
 	public MessageChunk getFirstMessage(final String inboxName);
-	
 	public void putMessages(final String outboxName, final MoPLMessage messages);
-	
 	public void putMessage(final String outboxName, final MessageChunk message);
-	
 	public void raiseError(final MoPLRuntimeException message) throws SuspendExecution;
-	
 	public MoPLLocator getLocator();
-	
 	public DynamicMoPLContext getContext();
-	
 	public String getStepName();
-	
 }
 ````
+
+* Norm: So very much the same on one level and very different on another.
+* Erik: Is there any possibility of consensus?
+* Norm: Maybe. I think we'd need a third thing.
+* Achim: Yes. We need an abstract layer on the two systems.
+* Norm: I think the abstraction will be less efficient, but it should
+  be possible to have an abstraction that works.
+* Geert: Is this really a requirement?
+* Martin: Yes. We have extension steps for our processing and vendors
+  would like to be able to run them on different processors.
+* Achim: It is a requirement where you want to distribute steps but
+  you don't want to have a vendor lock in.
+* Norm: Ok, I think that was useful.
+* Bert: What I was thinking about most was how you read and write
+  documents from a port. Norm, you have Saxon, right? (Yes)
+  Achim, what do you use?
+* Achim: I have an abstraction on top of XOM. For some operations like
+  recurring XSLT, I will also have an implementation for the TinyNode
+  tree in Saxon. This isn't so much about implementing a step, it's
+  about accessing data.
+* Norm: We'd have to pick a format for this putative adapter class.
+* Bert: We have a bunch of steps. Some use DOM as an input port. Some
+  create a DOM tree. Some use the XMLStreamReader interface. Some
+  use the XMLStreamWriter interface for writing. And then there are
+  some that use Saxon's model.
+* Norm: I pass trees around for the actual documents so the streaming
+  XML APIs wouldn't gain anything for you.
