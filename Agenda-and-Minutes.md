@@ -12,6 +12,7 @@ output.
 - Add a p:tee step. Much easier and more low-threshold solution than the current proposal about diagnostics (we could have both). Add a disable option to the step so you can easily switch it off when not debugging 
 - Make it possible to read recursive directory structures directly 
 - Specifics for importing and using function libraries in XQuery and XSLT
+- Remove p:value-available()
 
 I would also like to show you all what I've done with regard to explaining XProc in book format (O'Reilly already turned it down :-( ). I made some
 choices that I would like to have feedback on. 
