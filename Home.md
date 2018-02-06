@@ -12,7 +12,7 @@ There are a lot of navigation tables and pointers at the campus so keep trying i
 
 ## Schedule
 
-Begin: Tue Feb 6, 11:00 
+Begin: Tue Feb 6, 11:00; Wed Feb 7, 10:00
 End: Wed Feb 7, 17:00
 
 The detailed agenda will be discussed [on a separate page in this Wiki](https://github.com/xproc/Workshop-2018-02/wiki/Agenda-and-Minutes).
