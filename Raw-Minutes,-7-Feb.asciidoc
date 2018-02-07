@@ -100,5 +100,5 @@ easily switch it off when not debugging
   thing. It would be nice to have serialization options on this step.
 * Gerrit: We use a file: URI with query parameters to set serialization options.
 
-
+http://transpect.github.io/modules-xproc-util.html#tr-store-debug
 
