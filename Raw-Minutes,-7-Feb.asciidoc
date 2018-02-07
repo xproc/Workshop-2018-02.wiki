@@ -333,6 +333,38 @@ Some thoughts for the step library:
 Plan to publish the core spec and these specs in some sort of
 candidate recommendation state "this spring".
 
+# Announcement
+
+Erik Siegel has agreed to join the editorial team! Huzzah!
+
+# What are we presenting?
+
+* On Saturday
+  * Report that we met several times
+  * Report that we're making good progress
+  * Road map:
+    * Last call drafts "this spring"
+    * Core spec and step spec "candidate releases" ready by June
+    * Implementations commensurate with CR by June
+      * Test suite
+    * Erik's Programmer Reference for 3.0 also planned for June
+  * Remind folks where to get the specs
+  * Remind folks who's on the editorial board
+  * Remind folks who generally comes to the workshops
+    * Invite participation!
+  * Point to the current candidate specs
+  * Summary page showing issue closed/resolved
+  * Call out for use cases for non-XML steps
+  * document-properties, document model (non-XML documents, XDM concept of document)
+    XPath 3.1, maps, importing functions (e.g. XSLT and XQuery), Attribute and text
+    value templates, other syntactic simplifications, tunneled options, no more
+    parameter input ports
+  * State of the implementations
+
+* What are we presenting?
+  * On Thursday
+    * The pre-conference day workshop
+    * Call out for use cases for non-XML steps
 
 
 
