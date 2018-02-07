@@ -24,6 +24,7 @@ Present: Martin, Gerrit, Erik, David, Achim, Christophe, Romain, Matthieu, Jim, 
 * Step library discussion
   * Review XML London minutes
   * Validation report
+* Review Norm's proposal for "inejectable" debugging steps
 * Test suite
 
 ## Revisit importing function libraries
@@ -89,7 +90,7 @@ easily switch it off when not debugging
 * Norm: That's the same as v1.0:
 
 ````
-  <p:identity>
+  <p:identity version="1.0">
     <p:log port="result" href="/log/me/here.xml"/>
   </p:identity>
 ````
@@ -99,6 +100,106 @@ easily switch it off when not debugging
 * Martin: We have a similar step called store-debug that does the same kind of
   thing. It would be nice to have serialization options on this step.
 * Gerrit: We use a file: URI with query parameters to set serialization options.
+* Martin: See, http://transpect.github.io/modules-xproc-util.html#tr-store-debug
+* Norm: I suggest you (Erik) make a proposal for a p:tee step as an issue on the
+  steps repo.
+* Erik: Ok.
 
-http://transpect.github.io/modules-xproc-util.html#tr-store-debug
+### Recursive directories?
+
+Make it possible to read recursive directory structures directly.
+
+* Norm: I think we already agreed to do this.
+* Erik: Ok.
+
+### p:group?
+
+What is meant with this for p:group: A group is specified by the p:group element.
+In a p:try, it is a non-step wrapper
+
+* Norm: I think this whole "wrapper"/"container"/"non-step wrapper" terminology
+  is fatally flawed. Needs rewriting.
+* Achim: We've also made big changes to variables.
+
+Norm waffles on a bit about how this came to be. Ugh.
+
+### p:finally
+
+What is meant with: The p:finally has no inputs and no outputs. It exists only to handle
+recovery and resource cleanup tasks. If cleanup tasks require access to readable ports,
+put them in the p:catch block of an enclosing p:try.
+
+* Norm: It runs after a failure, so it can't read or write anything.
+
+Norm waffles on a bit about using catch; will try to improve that last sentence.
+
+### Names on p:catch/p:finally
+
+Why do p:catch and p:finally have name attributes (and p:when/p:otherwise don't)
+
+* Norm: I don't think they're necessary
+* Achim: I think they're useful for error reporting. I think we should add
+  name to p:when.
+* Norm: Uuuuhhhm...ok. I worry that people will think they can connect to them.
+* Martin: It's complicated when you have a beginner learning XProc.
+* Christophe: Maybe use a different.
+* Norm: xml:id
+
+Consensus: remove the name attribute from catch and finally.
+
+* Achim: What about a name on p:group in p:try? Should we get rid of the double
+  use of p:group.
+* Norm: You don't actually need the wrapper...
+* Ari: If you want to generate the pipeline the p:group is very handy. I'd
+  object to removing it.
+
+Today we have:
+
+````
+  <p:try>
+    <p:group>
+       <my:stuff1/>
+       <my:stuff2/>
+    </p:group>
+    <p:catch>...</p:catch>
+    <p:finally/>
+  </p:try>
+````
+
+This wouldn't actually be ambiguous:
+
+````
+  <p:try>
+    <my:stuff1/>
+    <my:stuff2/>
+    <p:catch>...</p:catch>
+    <p:finally/>
+  </p:try>
+````
+
+The p:group would still be allowed, but it would no longer be required.
+
+Consensus: remove the requirement to have a p:group wrapper as the first child of p:try.
+
+### Viewport output
+
+An output port of a viewport is stated as primary in the spec.
+So do you have to say primary="true" when declaring it?
+
+* Norm: No, you can have at most one p:output so it will be primary if you specify it.
+  The point of that statement is to make it clear that the output will be primary
+  even if you don't specify it explicitly with a p:output.
+
+### What is the default value of @expand-text?
+
+`true()` See also #270
+
+### Serialization parameters
+
+The explanation of the serialization parameters is not very detailed. Where can I find
+more information? (e.g. method is unexplained and has no value list, what do the
+normalization-form-s do, etc.)
+
+
+
 
