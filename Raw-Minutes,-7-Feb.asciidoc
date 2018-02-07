@@ -50,3 +50,35 @@ Created #269 to track this.
 
 ## Detailed questions from the other page
 
+### Enhance p:zip?
+
+Enhance the functionality or the manifest that feeds the zip creation: Add the possibility to create files-in-the-zip from ports in the pipeline (given that this port has sequence=false). So then you have three possibilities for this: A file from disk, a literal file in the manifest and a port output.
+
+* Achim: I think the zip step is still pretty rudimentary. We'll all have ideas for how to make it better.
+  That's going to be a central step. Would you be willing to try to spec it out more concretely?
+* Erik: Yes.
+* Martin: We proposed a p:archive step, https://github.com/xproc/steps/issues/3
+
+### What about writing to disk?
+
+Use the same mechanism (the same manifest?) for creating a file/directory structure on disk?
+
+* Erik: A zip file is almost like putting files on disk. Could we use the same mechanism?
+* Norm: Seems reasonable to me. There's a `format` option on the proposed `p:archive` step; having
+  a "filesystem" or other value that means write the structure to a directory seems reasonable to me.
+* Romain: Is there some way that we could design the formats, for example, for the
+  list of files that could be reused across steps.
+* Achim: So a c:file, c:directory, etc. defined for all steps.
+* Norm: I think this is just a request to standardize the manifest separately.
+* Erik: And if we want the manifest to be complete, we probably need serialization parameters
+  for each XML document.
+
+Some discussion of where to publish this. An appendix, perhaps, or a separate specification.
+
+* Norm: Erik, can you be thinking about that when you work on the archive step?
+* Erik: Yep.
+
+
+
+  
+
