@@ -78,7 +78,27 @@ Some discussion of where to publish this. An appendix, perhaps, or a separate sp
 * Norm: Erik, can you be thinking about that when you work on the archive step?
 * Erik: Yep.
 
+### p:tee
 
-
+Add a p:tee step. Much easier and more low-threshold solution than the current proposal
+about diagnostics (we could have both). Add a disable option to the step so you can
+easily switch it off when not debugging
   
+* Erik: In Aachen we talked about a complex diagnostics framework. I think a p:tee
+  step would also be beneficial.
+* Norm: That's the same as v1.0:
+
+````
+  <p:identity>
+    <p:log port="result" href="/log/me/here.xml"/>
+  </p:identity>
+````
+
+* Erik: Yes. I also added an enable/disable flag to turn off the output.
+* Achim: I don't like the flag very much.
+* Martin: We have a similar step called store-debug that does the same kind of
+  thing. It would be nice to have serialization options on this step.
+* Gerrit: We use a file: URI with query parameters to set serialization options.
+
+
 
