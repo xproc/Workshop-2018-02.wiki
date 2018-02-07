@@ -1,0 +1,52 @@
+# Wednesday, 7 Feb
+
+Present: Martin, Gerrit, Erik, David, Achim, Christophe, Romain, Matthieu, Jim, Bert, Ari, Geert
+
+# Prioritized Agenda
+
+## Wednesday
+
+* What are we presenting?
+  * On Thursday
+    * The pre-conference day workshop
+  * On Saturday
+    * The status report to the community
+* Action items: who's doing the things we decided?
+* Next meeting?
+  * XML London?
+  * XML Amsterdam?
+  * Balisage?
+
+## If we have time agenda:
+
+* Detailed questions from other agenda page
+* Issues list
+* Step library discussion
+  * Review XML London minutes
+  * Validation report
+* Test suite
+
+## Revisit importing function libraries
+
+* Erik: When we talked about importing functions, we said that you could not import global variables.
+  Is there a technical reason for this?
+* Gerrit: It could make the analysis of the pipeline more difficult.
+* Norm: I don't know if it's technically possible or not. It would defeat static analysis of
+  XPath expressions.
+* Gerrit: You could do static analysis of the imported document.
+* Norm: Only if it's available at "compile" time...
+* Achim: The encapsulation of XSLT is hidden behind the p:xslt step.
+* Erik: I want to be able to refer to global variables in my XProc pipeline just like I can
+  refer to functions.
+* Norm: Let's create an issue to see if this is possible.
+* Matthieu: What about other things like xsl:key?
+* Gerrit: It could be handy to use key expressions in XProc pipelines.
+
+Created #269 to track this.
+
+* Achim: Note that if you did this, the imported variables would shadow all of the options or preceding
+  variables that have the same names.
+* General agreement: yes.
+
+## Detailed questions from the other page
+
