@@ -303,6 +303,35 @@ XML programmers forced to work with APIs that only support JSON.
 Norm: I can investigate getting a conference room for a couple of days in MarkLogic.
 
 Proposal: next workshop to be colocated with a summer conference in London.
+Precise details TBD, but announcement expected within a week or so.
+
+Follow-up on the mailing list to nail down details.
+
+### Step library questions
+
+* Achim: For the purposes of announcing a "compatible processor", can we nail
+  down the 3.0 steps in some way before the summer?
+* Gerrit: We talked about adding an option to compare to support other kinds
+  of comparisons.
+* Achim: When can we say we'll be done?
+* Erik: Sounds like the spec is nearly done. The implementations are the holdup.
+* Christophe: We can publish a release candidate for the step library and you
+  can say you're compatible with that.
+
+Some thoughts for the step library:
+
+1. Publish the steps30 spec with only the required steps.
+2. Make the following steps required: p:hash, p:in-scope-names,
+   p:uuid, p:www-form-urldecode, p:www-form-urlencode, and p:run.
+3. Remove the p:template step because it isn't necessary anymore.
+4. Publish "Optional validation steps" as a spec containing
+   p:validate-with-*
+5. Publish p:exec as a separate spec
+6. Publish p:xquery as a separate spec
+7. Publish p:xsl-formatter as a separate spec
+
+Plan to publish the core spec and these specs in some sort of
+candidate recommendation state "this spring".
 
 
 
