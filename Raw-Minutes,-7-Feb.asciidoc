@@ -200,6 +200,110 @@ The explanation of the serialization parameters is not very detailed. Where can 
 more information? (e.g. method is unexplained and has no value list, what do the
 normalization-form-s do, etc.)
 
+* Norm: https://www.w3.org/TR/xslt-xquery-serialization-30/
+
+### Required options?
+
+What is the default value of p:option/@required
+
+`false()` See #272
+
+### Pipes and with-input
+
+Why does the use of @pipe exclude the use of p:pipe, p:document and
+p:inline on a p:with-input? Seems unnecessary…
+
+* Achim: Because the order is unclear.
+* Erik: I think we should specify that anything in the attributes goes first.
+* Achim: And I thought they should go last.
+* Erik: I don't think that's logical. They're syntactic sugar.
+
+Further discussion of the order. Because href and pipe aren't ordered, we don't
+allow you to mix things that are ordered with things that aren't.
+
+### Content type and p:inline
+
+What does this mean with the p:inline: It is a static error (err:XS0071XPS)
+if the content type value specifies a character set and the encoding attribute is absent.
+
+This is an error because the characters are already literally in Unicode:
+
+````
+<p:inline @@content-type="application/xml;charset=ISO-Latin1">
+   this is a test
+</p:inline>
+````
+
+The charset is either wrong or useless.
+
+This could be valid because the base64 characters *when decoded* will be a
+sequence of bytes which can have a charset.
+
+````
+<p:inline @@content-type="application/xml;charset=ISO-Latin1" encoding="base64">
+   dGhpcyBpcyBhIHRlc3QK
+</p:inline>
+````
+
+### p:load and dtd-validate
+
+What happens when on a p:load you set dtd-validate to true and the doc has no DTD ref
+
+* Norm: I think answer is, nothing happens. See #273
+
+### p:language system property
+
+Where does p:system-property(p:language) gets its value from?
+
+* Norm: XML Calabash 1.0 returns `Locale.getDefault().toString.replace('_', '-')`
+* Achim: Morgana returns "English" because the messages produced by Morgana are
+  always in English.
+* Erik: So there's disagreement here.
+* Norm: Yes. So what is the point of p:language.
+
+Some discussion about what this is for. One possibility is for messages. Another
+possibility is for selecting things like hyphenation tables.
+
+* Gerrit: We often have a language option that we pass around in our pipelines.
+* Romain: What are the use cases? Sometimes the language is not enough.
+* Norm: Does anyone think that p:locale needs more justification?
+* Achim: It's easy to expose, so let's expose it.
+* Norm: Do we want a p:language as well, and what does it mean, exactly?
+* Achim: I'm not sure. The V1.0 test suite asks for the language.
+
+Consensus: we should rename p:language to p:locale and return the locale.
+
+### p:namespace
+
+I don't understand the example given for p:namespace. I must honestly say I no longer understand p:namespace at all, even I remember understanding it more-or-less in Aachen.
+
+* Norm: Oh, god.
+
+Norm works his way slowly through the example in the spec. Clumsily.
+
+* Achim: Can I suggest we remove this because we now have EQnames.
+* Norm: "I love you, man." YES!
+
+Looking for topics to fill 20 minutes before lunch...
+
+## Next meetings
+
+General discussion of summer dates. Irrespective of whether or not there is an
+XML London conference, there is good reason to believe that there will be an
+XML conference of some sort in June in Europe.
+
+* Achim: We've made a lot of progress on the core spec, but I'm still unsatisified
+  with progress on the step library. I think we should have a meeting in June
+  to focus on the step library.
+* Norm: Yes. I would especially like to see proposals for JSON steps.
+
+Some discussion of the utility of JSON steps. First focus is on useful steps for
+XML programmers forced to work with APIs that only support JSON.
+
+Norm: I can investigate getting a conference room for a couple of days in MarkLogic.
+
+Proposal: next workshop to be colocated with a summer conference in London.
+
 
 
 
