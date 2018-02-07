@@ -51,9 +51,9 @@ Present: Martin, Gerrit, Eric, David, Achim, Christophe, Romain, Matthieu, Jim, 
   Did some work on my the test suite, ~120 tests. Thought I'd have a machine
   by now, now hoping for summer.
   * We had workshop meetings at Prague, London, and Aachen. A busy year! 
-* Eric: Working on my book; it's going well. Need an implementation to
+* Erik: Working on my book; it's going well. Need an implementation to
   make significant further progress. Unfinished copies available for anyone
-  interested in teaching XProc, just get in touch.
+  interested in teaching XProc, just get in touch: erik@xatapult.nl
 
 Some discussion of a "what's new" document. A good candidate for something
 to write after we feel that the spec is nailed down.
