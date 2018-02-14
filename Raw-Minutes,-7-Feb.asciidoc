@@ -112,6 +112,8 @@ Make it possible to read recursive directory structures directly.
 * Norm: I think we already agreed to do this.
 * Erik: Ok.
 
+Added: See https://github.com/xproc/3.0-specification/issues/234[issue 234]
+
 ### p:group?
 
 What is meant with this for p:group: A group is specified by the p:group element.
