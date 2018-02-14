@@ -85,6 +85,9 @@ results. C'est la vie.
 * Norm: I think a text document should be a single text node inside
   a document node. So I guess it isn't implementation defined.
 * Achim: Yes.
+
+Added: This is https://github.com/xproc/3.0-specification/issues/285[issue 285]
+
 * Norm: We still binary documents as implementation defined. But we may
   need to have functions to convert these implementation-defined binary
   documents explicitly into hexBinary/base64 nodes.
@@ -105,6 +108,8 @@ results. C'est la vie.
 ````
  
 * Norm: We agree that should work, right?
+
+Added: This is https://github.com/xproc/3.0-specification/issues/286[Issue 286]
 
 Some discussion of the curly brace problem: expand-text defaults to true.
 
@@ -175,6 +180,8 @@ option feature is more difficult than it's value justifies.
 Consensus: Remove p:value-available() and the feature it supports.
 The default value for options is the empty sequence.
 
+Added: This is https://github.com/xproc/3.0-specification/issues/287[Issue 287]
+
 ### Shouldn't the p:declare-step/@xpath-version be an xs:decimal?
 
 * Norm: Maybe. That makes versions like 3.1.1 or 4.2-5 difficult.
@@ -184,6 +191,8 @@ The default value for options is the empty sequence.
 * Norm: I think that's a bug.
 
 Consensus: fix those functions so that they take strings.
+
+Added: This is https://github.com/xproc/3.0-specification/issues/288[Issue 288]
 
 ### Allow variables in the "prolog"?
 
@@ -202,12 +211,16 @@ Consensus: Allow p:variable to appear in the "prolog"; the context item
 is explicitly empty in this context. It cannot use a pipeline connection
 to establish a context item.
 
+Added: This is https://github.com/xproc/3.0-specification/issues/289[Issue 289]
+
 ### Character maps?
 
 * Norm: Implementation and syntax to be determined,
   does anyone object to adding them?
 
 Consensus: Someone to write up a proposal.
+
+Added: This is https://github.com/xproc/3.0-specification/issues/290[Issue 290]
 
 Note that they are *only* a serialization feature, so trying to cheat
 and passing the buck back to XSLT won't work.
@@ -315,6 +328,8 @@ from the declared type in the outer scope, it is an error. Working
 definition of "that differs" the normalized-space string-comparison
 of the two values of the 'as' attribute are different.
 
+Added: This is https://github.com/xproc/3.0-specification/issues/291[Issue 291]
+
 A tunneled option does not satisfy the constraint required=true on
 a declared option.
 
@@ -402,6 +417,8 @@ The `p:import-functions` can only occur where `p:import` can occur.
 
 Consensus: we should add a type attribute to p:import (independent of
 the discussion of overloading it using it to load functions).
+
+This is https://github.com/xproc/3.0-specification/issues/42[Issue 42]
 
 ## Java API?
 
