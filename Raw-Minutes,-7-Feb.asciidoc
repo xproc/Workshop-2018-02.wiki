@@ -45,6 +45,8 @@ Present: Martin, Gerrit, Erik, David, Achim, Christophe, Romain, Matthieu, Jim, 
 
 Created #269 to track this.
 
+Added: This is https://github.com/xproc/3.0-specification/issues/292[Issue 292]
+
 * Achim: Note that if you did this, the imported variables would shadow all of the options or preceding
   variables that have the same names.
 * General agreement: yes.
@@ -105,6 +107,8 @@ easily switch it off when not debugging
   steps repo.
 * Erik: Ok.
 
+Added: This is https://github.com/xproc/3.0-specification/issues/293[Issue 293]
+
 ### Recursive directories?
 
 Make it possible to read recursive directory structures directly.
@@ -112,7 +116,7 @@ Make it possible to read recursive directory structures directly.
 * Norm: I think we already agreed to do this.
 * Erik: Ok.
 
-Added: See https://github.com/xproc/3.0-specification/issues/234[issue 234]
+Added: See https://github.com/xproc/3.0-specification/issues/234[Issue 234]
 
 ### p:group?
 
@@ -149,6 +153,8 @@ Why do p:catch and p:finally have name attributes (and p:when/p:otherwise don't)
 
 Consensus: remove the name attribute from catch and finally.
 
+Added: This is https://github.com/xproc/3.0-specification/issues/294[Issue 294]
+
 * Achim: What about a name on p:group in p:try? Should we get rid of the double
   use of p:group.
 * Norm: You don't actually need the wrapper...
@@ -182,6 +188,8 @@ This wouldn't actually be ambiguous:
 The p:group would still be allowed, but it would no longer be required.
 
 Consensus: remove the requirement to have a p:group wrapper as the first child of p:try.
+
+This is https://github.com/xproc/3.0-specification/issues/283[Issue 283]
 
 ### Viewport output
 
@@ -275,6 +283,8 @@ possibility is for selecting things like hyphenation tables.
 
 Consensus: we should rename p:language to p:locale and return the locale.
 
+Added: This is https://github.com/xproc/3.0-specification/issues/296[Issue 296]
+
 ### p:namespace
 
 I don't understand the example given for p:namespace. I must honestly say I no longer understand p:namespace at all, even I remember understanding it more-or-less in Aachen.
@@ -324,13 +334,15 @@ Some thoughts for the step library:
 
 1. Publish the steps30 spec with only the required steps.
 2. Make the following steps required: p:hash, p:in-scope-names,
-   p:uuid, p:www-form-urldecode, p:www-form-urlencode, and p:run.
-3. Remove the p:template step because it isn't necessary anymore.
+   p:uuid, p:www-form-urldecode, p:www-form-urlencode, and p:run. (Added: This is https://github.com/xproc/3.0-specification/issues/298[Issue 298])
+3. Remove the p:template step because it isn't necessary anymore. (Added: This is https://github.com/xproc/3.0-specification/issues/297[Issue 297])
 4. Publish "Optional validation steps" as a spec containing
-   p:validate-with-*
+   p:validate-with-*  (Added: This is https://github.com/xproc/3.0-specification/issues/300[Issue 300])
 5. Publish p:exec as a separate spec
 6. Publish p:xquery as a separate spec
 7. Publish p:xsl-formatter as a separate spec
+
+Added: The last three points are https://github.com/xproc/3.0-specification/issues/299[Issue 299]
 
 Plan to publish the core spec and these specs in some sort of
 candidate recommendation state "this spring".
